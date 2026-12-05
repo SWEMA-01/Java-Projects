@@ -1,4 +1,5 @@
 
+import java.util.Scanner;
 
 public class Main {
 
@@ -38,8 +39,31 @@ public class Main {
 
     public static void main(String[] args) {
 
+        Scanner input = new Scanner(System.in);
+
         String[][] board = createBoard();
 
-        displayBoard(board);
+        while (true) {
+
+            System.out.println("Enter row (1-3): ");
+            int row = input.nextInt();
+
+            System.out.println("Enter column (1-3): ");
+            int column = input.nextInt();
+
+            if (row < 1 || row > 3 || column < 1 || column > 3) {
+                System.out.println("Invalid move! Try again.");
+                continue;
+            }
+
+            if (!board[row - 1][column - 1].equals(" ")) {
+                System.out.println("This cell is already occupied!");
+                continue;
+            }
+
+            board[row - 1][column - 1] = "X";
+
+            displayBoard(board);
+        }
     }
 }
